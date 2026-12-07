@@ -1,5 +1,6 @@
-import { MapPin, Clock, Phone, Scissors, Camera, Send } from 'lucide-react'
+import { MapPin, Clock, Phone, Scissors } from 'lucide-react'
 import { HOURS } from '@/lib/store'
+import { CONTACT, hasPhone } from '@/lib/settings'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -53,15 +54,13 @@ export default function Footer({ onSection }) {
                 مدينة نصر، القاهرة — افتحي الموقع على الخريطة
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <Phone className="size-4 shrink-0" />
-              <span className="ltr">0100 000 0000</span>
-            </li>
+            {hasPhone && (
+              <li className="flex items-center gap-2">
+                <Phone className="size-4 shrink-0" />
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="ltr hover:text-foreground">{CONTACT.phone}</a>
+              </li>
+            )}
           </ul>
-          <div className="flex items-center gap-2 pt-1">
-            <span className="grid size-9 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border"><Camera className="size-4" /></span>
-            <span className="grid size-9 place-items-center rounded-full bg-background text-muted-foreground ring-1 ring-border"><Send className="size-4" /></span>
-          </div>
           <a href="#/book" className={cn(buttonVariants({ size: 'lg' }), 'mt-2 h-10 w-full text-sm')}>احجزي موعدك</a>
         </div>
       </div>

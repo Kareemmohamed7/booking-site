@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge'
 import { DAYS, STATUS, fmtTime } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
+const DEMO_PHONE = '01000000001'
+
 export default function MyBookings({ store }) {
   const { bookings, services, staff, setStatus } = store
   const [phone, setPhone] = useState('')
@@ -30,7 +32,7 @@ export default function MyBookings({ store }) {
               بحث برقم الموبايل
             </CardTitle>
             <CardDescription className="text-xs">
-              مثال من البيانات التجريبية: <span className="ltr inline-block font-semibold">01000000001</span>
+              مفيش حجوزات؟ اضغطي "بيانات تجريبية" وهتلاقي حجزين جاهزين للتجربة.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -46,6 +48,14 @@ export default function MyBookings({ store }) {
               <Button type="submit" className="h-11 gap-1.5 px-5">
                 <Search className="size-4" />
                 بحث
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 gap-1.5 px-4 text-xs"
+                onClick={() => { setPhone(DEMO_PHONE); setQ(DEMO_PHONE) }}
+              >
+                بيانات تجريبية
               </Button>
             </form>
           </CardContent>

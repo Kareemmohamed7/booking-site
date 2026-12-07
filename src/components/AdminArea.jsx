@@ -18,7 +18,7 @@ export function AdminLogin({ store, onDone }) {
   const [err, setErr] = useState('')
 
   return (
-    <div className="container-x flex min-h-[70vh] items-center py-10">
+    <div className="container-x flex flex-1 items-center py-10">
       <div className="mx-auto w-full max-w-md">
         <Card>
           <CardHeader className="items-center text-center">
@@ -129,7 +129,7 @@ export default function AdminArea({ store }) {
   )
 
   return (
-    <div className="container-x py-10">
+    <div className="container-x flex flex-1 flex-col justify-center py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold sm:text-3xl">لوحة الإدارة</h1>

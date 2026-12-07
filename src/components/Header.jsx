@@ -3,6 +3,7 @@ import { Menu, Scissors, CalendarCheck, Phone } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
+import { CONTACT, hasPhone } from '@/lib/settings'
 
 const NAV = [
   { id: 'services', label: 'الخدمات' },
@@ -103,10 +104,12 @@ export default function Header({ onSection }) {
                   <CalendarCheck className="size-4" />
                   احجزي موعدك
                 </a>
-                <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <Phone className="size-3.5" />
-                  <span className="ltr">0100 000 0000</span>
-                </p>
+                {hasPhone && (
+                  <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                    <Phone className="size-3.5" />
+                    <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="ltr">{CONTACT.phone}</a>
+                  </p>
+                )}
               </div>
             </SheetContent>
           </Sheet>

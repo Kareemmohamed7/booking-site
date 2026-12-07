@@ -61,7 +61,7 @@ export default function BookingWizard({ store, preselect, onGoBookings }) {
 
   if (done) {
     return (
-      <div className="container-x py-12">
+      <div className="container-x flex flex-1 flex-col justify-center py-12">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-lg">
           <Card className="text-center">
             <CardContent className="space-y-4 p-8">
@@ -89,7 +89,7 @@ export default function BookingWizard({ store, preselect, onGoBookings }) {
   }
 
   return (
-    <div className="container-x py-8">
+    <div className="container-x flex flex-1 flex-col justify-center py-8">
       <div className="mb-6">
         <h1 className="text-2xl font-bold sm:text-3xl">احجزي موعدك</h1>
         <p className="mt-1 text-sm text-muted-foreground">خمس خطوات صغيرة وموعدك محجوز.</p>
