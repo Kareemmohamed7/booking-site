@@ -1,7 +1,9 @@
-node_modules/
-dist/
-.env
-.env.local
+node_modules
+dist
+dist-ssr
 .DS_Store
-.vercel/
-*.log
+*.local
+.env
+.env.*
+.vscode/*
+!.vscode/extensions.json
