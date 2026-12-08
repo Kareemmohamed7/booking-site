@@ -1,65 +1,25 @@
-# صالون لمسة — موقع حجز مواعيد
+# Booking Site · صالون لمسة
 
-موقع واجهة أمامية (Front-End) لصالون تجميل نسائي: الصفحة الرئيسية، حجز موعد في ٥ خطوات، متابعة الحجوزات برقم الموبايل، ولوحة إدارة لتأكيد أو إلغاء الحجوزات.
+Arabic RTL salon booking site built with React 19, Vite and Tailwind: a five-step booking flow, booking lookup by phone number and an admin dashboard to confirm or cancel appointments.
 
-**كل البيانات محلية** — الحجوزات بتتخزن في `localStorage` على المتصفح، مفيش سيرفر ولا قاعدة بيانات ولا أي طلب شبكة.
+![Booking Site · صالون لمسة preview](docs/preview.png)
 
-## المميزات
+**Live:** https://booking-site-three-chi.vercel.app
 
-- **الرئيسية:** هيرو بصورة حقيقية، الخدمات والأسعار، جاليري، عروض الشهر، فريق المختصات، آراء العملاء، أسئلة شائعة، وبيانات المكان والمواعيد.
-- **حجز موعد (Stepper):** اختيار الخدمة ← المختصة ← اليوم ← الساعة ← البيانات، مع ملخص حجز ثابت على الشاشات الكبيرة بيتحدّث مع كل خطوة، ومنع الحجز في نفس الميعاد مرتين.
-- **حجوزاتي:** بحث برقم الموبايل، عرض حالة كل حجز (بانتظار التأكيد / مؤكد / ملغي)، وإمكانية الإلغاء.
-- **لوحة الإدارة:** تسجيل دخول تجريبي، إحصائيات سريعة، وتأكيد أو إلغاء الحجوزات.
+## What it does
 
-## التقنيات
+- Five-step booking flow: service, date, time, details, confirmation
+- Booking lookup by phone number
+- Admin dashboard to confirm or cancel bookings
+- Services, offers and FAQ pages
 
-- React 19 + Vite
-- Tailwind CSS v4
-- shadcn/ui (نمط base-nova) + Base UI
-- Lucide React للأيقونات
-- Motion للحركة الخفيفة
-- خط Cairo محمّل محليًا
+## Stack
 
-## التشغيل
+`React 19` · `Vite` · `Tailwind CSS` · `Radix UI` · `Motion`
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
-
-للـbuild:
-
-```bash
-npm run build
-npm run preview
-```
-
-## بيانات الدخول للتجربة
-
-- لوحة الإدارة: `#/admin`
-- اسم المستخدم: `admin`
-- كلمة المرور: `admin123`
-
-## الصور
-
-كل الصور محمّلة جوّه المشروع في `src/assets` (مصدرها Pexels، ترخيص حر للاستخدام) — مفيش أي صورة بتتحمّل من الإنترنت وقت التشغيل.
-
-## الرفع على GitHub
-
-```bash
-git init
-git add .
-git commit -m "Salon booking site"
-git branch -M main
-git remote add origin https://github.com/<USERNAME>/booking-site.git
-git push -u origin main
-```
-
-## النشر على Vercel
-
-1. ادخل [vercel.com](https://vercel.com) واختار **Continue with GitHub**.
-2. **Add New → Project** واختار ريبو `booking-site`.
-3. Framework: **Vite** — Build Command: `npm run build` — Output Directory: `dist`.
-4. اضغط **Deploy** وهيطلعلك لينك الموقع.
-
-> ملاحظة: المشروع مضبوط بـ `base: './'` عشان يشتغل على أي مسار، والتنقل داخلي بـhash routes (`#/book`, `#/my`, `#/admin`) فمش محتاج أي إعدادات rewrite على Vercel.
